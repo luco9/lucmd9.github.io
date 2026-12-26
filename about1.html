@@ -1,132 +1,629 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STRONGEST</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-<style>
-body {
-  font-family: 'Arial', sans-serif;
-  background-color: black;
-  color: white;
-  margin: 0;
-  padding: 0;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى يقين 🎄❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-red: #7A1C1C;
+            --warm-brown: #4A2C2A;
+            --soft-brown: #8D6E63;
+            --cream: #FDF6EC;
+            --paper: #F4E9DA;
+            --gold: #E5B85C;
+            --autumn: #7C4A32;
+        }
 
-.container {
-  max-width: 90%;
-  margin: 50px auto;
-  text-align: center;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-h1 {
-  font-size: 36px;
-  color: #333;
-  font-family: 'Verdana', sans-serif;
-}
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--warm-brown) 0%, #2C1810 45%, var(--deep-red) 100%);
+            color: var(--cream);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-p {
-  font-size: 18px;
-  color: white;
-  font-family: 'Georgia', serif;
-  font-weight: bold;
-}
+        button, .envelope-card {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-.buttons {
-  margin-top: 30px;
-}
+        /* زر الموسيقى الكيوت */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 60;
+            background: rgba(253, 246, 236, 0.18);
+            color: var(--cream);
+            border: 1.5px solid rgba(253, 246, 236, 0.35);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
 
-a {
-  display: inline-block;
-  padding: 10px 20px;
-  margin: 10px;
-  text-decoration: none;
-  color: #fff;
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
-}
+        .music-btn:hover {
+            background: var(--cream);
+            color: var(--deep-red);
+            transform: translateY(-2px);
+        }
 
-a.telegram {
-  background-color: #0088cc;
-}
+        /* تساقط الثلج */
+        #snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-a.instagram {
-  background-color: #e4405f;
-}
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.85);
+            user-select: none;
+            animation: fall linear infinite;
+            will-change: transform;
+        }
 
-a:hover {
-  background-color: #555;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-}
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
 
-.footer {
-  margin-top: 50px;
-  font-size: 12px;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background-color: #333;
-  padding: 10px 0;
-  text-align: center;
-}
+        /* المحتوى الرئيسي */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 900px;
+            padding: 75px 20px 45px;
+            text-align: center;
+        }
 
-.footer p {
-  color: #aaa;
-}
+        .header {
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
 
-.footer i {
-  font-size: 20px;
-  margin-right: 5px;
-}
+        .mascot {
+            font-size: 3.8rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: bounce 2.5s infinite ease-in-out;
+        }
 
-.subtitles {
-  margin-top: 50px;
-  padding: 20px;
-  border-radius: 10px;
-}
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
 
-.subtitles h2 {
-  font-size: 24px;
-}
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            color: var(--cream);
+            text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.45);
+            margin-bottom: 10px;
+        }
 
-.subtitles p {
-  font-size: 16px;
-  margin-top: 10px;
-}
+        .subtitle {
+            font-size: 1.15rem;
+            color: #E8D5C4;
+            opacity: 0.92;
+        }
 
-.html-title {
-  color: orange; /* تغيير لون عنوان HTML */
-}
+        /* الظروف */
+        .envelopes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
 
-.python-title {
-  color: #007bff; /* تغيير لون عنوان Python */
-}
-</style>
+        .envelope-card {
+            background: var(--paper);
+            border-radius: 16px;
+            padding: 36px 22px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+            border: 2px solid var(--soft-brown);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+
+        .envelope-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 145px solid transparent;
+            border-right: 145px solid transparent;
+            border-top: 75px solid #E5D3B3;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+        }
+
+        .wax-seal {
+            width: 58px;
+            height: 58px;
+            background: radial-gradient(circle at 30% 30%, #B83333, var(--deep-red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 26px auto 16px;
+            position: relative;
+            z-index: 2;
+            font-size: 1.55rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+            border: 2px dashed rgba(255, 255, 255, 0.35);
+        }
+
+        .envelope-title {
+            color: var(--warm-brown);
+            font-weight: 700;
+            font-size: 1.25rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .envelope-hint {
+            color: var(--soft-brown);
+            font-size: 0.92rem;
+            margin-top: 6px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* زر المفاجأة */
+        .surprise-wrap {
+            margin-top: 36px;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, #D9A441, #9E2A2B);
+            color: var(--cream);
+            border: 2px solid rgba(253, 246, 236, 0.55);
+            border-radius: 999px;
+            padding: 15px 34px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        /* نافذة الرسالة والمفاجأة */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 10, 8, 0.86);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .letter-paper {
+            background: var(--cream);
+            color: var(--warm-brown);
+            max-width: 530px;
+            width: 100%;
+            padding: 42px 30px;
+            border-radius: 16px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+            border: 3px double var(--deep-red);
+            text-align: center;
+            animation: popUp 0.35s ease;
+        }
+
+        .letter-paper h3 {
+            font-family: 'Amiri', serif;
+            color: var(--deep-red);
+            font-size: 1.85rem;
+            margin-bottom: 16px;
+        }
+
+        .letter-paper p {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            line-height: 1.95;
+            color: var(--warm-brown);
+            margin-bottom: 24px;
+        }
+
+        .date-input {
+            width: 100%;
+            max-width: 310px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--soft-brown);
+            background: #fff;
+            color: var(--warm-brown);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+            text-align: center;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        .date-input:focus {
+            border-color: var(--deep-red);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .close-btn, .check-btn {
+            background: var(--deep-red);
+            color: var(--cream);
+            border: none;
+            padding: 11px 26px;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+
+        .check-btn {
+            background: #6B3E26;
+        }
+
+        .close-btn:hover, .check-btn:hover {
+            background: var(--warm-brown);
+        }
+
+        .letter-paper.correct-theme {
+            background: linear-gradient(160deg, #FFF7E6, #F4E0B5);
+            border: 3px solid #C8963E;
+            box-shadow: 0 20px 55px rgba(229, 184, 92, 0.45);
+        }
+
+        .letter-paper.correct-theme h3,
+        .letter-paper.correct-theme p {
+            color: #5C2E14;
+            font-size: 1.75rem;
+        }
+
+        .letter-paper.wrong-theme {
+            background: linear-gradient(160deg, #F6ECE3, #E4CEBE);
+            border: 3px solid var(--autumn);
+        }
+
+        .letter-paper.wrong-theme h3 {
+            color: var(--autumn);
+        }
+
+        .letter-paper.wrong-theme p {
+            color: #3D261D;
+            font-size: 1.38rem;
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 1.65rem;
+            pointer-events: none;
+            z-index: 150;
+            animation: floatUp 1.6s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.8); }
+            100% { opacity: 0; transform: translateY(-170px) scale(1.4) rotate(18deg); }
+        }
+
+        footer {
+            margin-top: 48px;
+            font-size: 0.92rem;
+            color: rgba(253, 246, 236, 0.72);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popUp { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
+    </style>
 </head>
 <body>
-<div class="container">
-  <h1>who me?</h1>
-  <p>Hello there! 👋 Would you like to know more about me? <span style="font-family: 'Courier New', monospace;">I'm Mohammed</span>, a good person in developing Telegram bots and some basics of Python language🐍. You are now on the website that I developed using HTML. <span style="font-family: 'Times New Roman', serif;">I'm not expecting my age to be of much use to you</span>, I also enjoy listening to music and songs🎵, especially Mr. Kitty. Wishing you all the best! 🍀</p>
-  <div class="buttons">
-    <a href="https://t.me/luc_md9" class="telegram" target="_blank">Telegram <i class="fab fa-telegram"></i></a>
-    <a href="https://www.instagram.com/luc_md9/" class="instagram" target="_blank">Instagram <i class="fab fa-instagram"></i></a>
-  </div>
-</div>
-<div class="subtitles">
-  <h2 class="html-title">What is HTML?</h2> <!-- عنوان HTML باللون البرتقالي -->
-  <i class="fab fa-html5"></i> <!-- أيقونة HTML -->
-  <p>HTML (Hypertext Markup Language) is the standard markup language for creating web pages and web applications. With HTML, you can structure content on the web using various elements like headings, paragraphs, lists, links, and more.</p>
-</div>
-<div class="subtitles">
-  <h2 class="python-title">What is Python?</h2> <!-- عنوان Python باللون الأزرق -->
-  <i class="fab fa-python"></i> <!-- أيقونة Python -->
-  <p>Python is a high-level, interpreted programming language known for its simplicity and readability. It's widely used in web development, scientific computing, data analysis, artificial intelligence, and more. Python emphasizes code readability and its syntax allows programmers to express concepts in fewer lines of code compared to other languages.</p>
-</div>
-<div class="footer">
-</div>
 
+    <button id="musicBtn" class="music-btn" type="button" onclick="toggleWarmMusic()">🕯️ شغّلي لحن دافي</button>
+
+    <div id="snow-container"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="mascot">🧸🎅</div>
+            <h1>إلى يقين.. أجمل ما في شتائي 🎄</h1>
+            <p class="subtitle">كل عام وانتي دفا أيامي 🤎❤️</p>
+        </header>
+
+        <section class="envelopes-grid">
+            <div class="envelope-card" onclick="openLetter(1, event)">
+                <div class="wax-seal">❤️</div>
+                <div class="envelope-title">الرسالة الأولى</div>
+                <div class="envelope-hint">دوسي هنا حتى تفتحيها ✨</div>
+            </div>
+
+            <div class="envelope-card" onclick="openLetter(2, event)">
+                <div class="wax-seal">🎄</div>
+                <div class="envelope-title">الرسالة الثانية</div>
+                <div class="envelope-hint">دوسي هنا حتى تفتحيها ✨</div>
+            </div>
+
+            <div class="envelope-card" onclick="openLetter(3, event)">
+                <div class="wax-seal">🤎</div>
+                <div class="envelope-title">الرسالة الثالثة</div>
+                <div class="envelope-hint">دوسي هنا حتى تفتحيها ✨</div>
+            </div>
+        </section>
+
+        <div class="surprise-wrap">
+            <button class="surprise-btn" type="button" onclick="openSurprise(event)">مفاجأة صغيرة 🫴🏻🤎</button>
+        </div>
+
+        <footer>
+            صُنع بكل حب لـ يقين 🎄🤎 | ديسمبر 2026
+        </footer>
+    </div>
+
+    <div id="letterModal" class="modal-overlay" onclick="closeLetter()">
+        <div id="letterPaper" class="letter-paper" onclick="event.stopPropagation()">
+            <h3 id="modalTitle">عنوان</h3>
+            <p id="modalText">نص الرسالة</p>
+            <div id="surpriseBox" style="display: none;">
+                <input id="dateInput" class="date-input" type="text" placeholder="اكتبي التاريخ هنا..." onkeydown="if(event.key==='Enter') checkDate(event)">
+            </div>
+            <div class="modal-actions">
+                <button id="checkBtn" class="check-btn" type="button" style="display: none;" onclick="checkDate(event)">تأكيد 🤎</button>
+                <button class="close-btn" type="button" onclick="closeLetter()">إغلاق ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ACCEPTED_DATES = new Set([
+            "2026/10/6", "2026/6/10",
+            "10/6", "6/10",
+            "10/6/2026", "6/10/2026"
+        ]);
+
+        const lettersData = {
+            1: {
+                title: "وعد مني إلج ❤️",
+                text: "راح تبقين ببالي بكل وقت وزمان وما اتخلى عنج"
+            },
+            2: {
+                title: "كل عام وانتي بخير 🎄",
+                text: "كل عام وانتي بالف خير يروحي اتمنى سنه خير عليج دائما"
+            },
+            3: {
+                title: "عن شعرج الحلو 🤎",
+                text: "تدرين شكد أغار من شتاء هالسنة؟ لأن بس هو يگدر يمرّ بشعرج ويلاعب خصلاته بهدوء.. شعرج مثل ليل هادي ودافي، بيه سحر يخليني أتيه كل ما أباوعله. يا رب تبقى ضحكتج وتفاصيلج الحلوة، ومن ضمنها شعرج الي ياخذني لعالمج، 😉."
+            }
+        };
+
+        const modal = document.getElementById('letterModal');
+        const paper = document.getElementById('letterPaper');
+        const surpriseBox = document.getElementById('surpriseBox');
+        const dateInput = document.getElementById('dateInput');
+        const checkBtn = document.getElementById('checkBtn');
+
+        function getTapCoords(event) {
+            if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+                return { x: event.clientX, y: event.clientY };
+            }
+            return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        }
+
+        function resetPaperTheme() {
+            paper.classList.remove('correct-theme', 'wrong-theme');
+            surpriseBox.style.display = 'none';
+            checkBtn.style.display = 'none';
+            dateInput.value = '';
+        }
+
+        function openLetter(id, event) {
+            resetPaperTheme();
+            const data = lettersData[id];
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalText').innerText = data.text;
+            modal.classList.add('show');
+            const { x, y } = getTapCoords(event);
+            spawnHearts(x, y, ['❤️', '🤎', '💖', '✨', '❄️']);
+        }
+
+        function openSurprise(event) {
+            resetPaperTheme();
+            document.getElementById('modalTitle').innerText = "مفاجأة 🫴🏻🤎";
+            document.getElementById('modalText').innerText = "يقين؟ تتذكرين التاريخ؟ كتبي إذا تتذكري 🫴🏻🤎";
+            surpriseBox.style.display = 'block';
+            checkBtn.style.display = 'inline-block';
+            modal.classList.add('show');
+            const { x, y } = getTapCoords(event);
+            spawnHearts(x, y, ['🤎', '✨', '🫴🏻']);
+            setTimeout(() => dateInput.focus(), 120);
+        }
+
+        function normalizeDate(val) {
+            const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+            const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+
+            const cleaned = val
+                .trim()
+                .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d))
+                .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+                .replace(/\s+/g, "")
+                .replace(/[-.]/g, "/");
+
+            const parts = cleaned.split("/").filter(Boolean);
+            if (!parts.length || parts.some(p => !/^\d+$/.test(p))) return "";
+            return parts.map(p => String(Number(p))).join("/");
+        }
+
+        function checkDate(event) {
+            const guess = normalizeDate(dateInput.value);
+            surpriseBox.style.display = 'none';
+            checkBtn.style.display = 'none';
+            paper.classList.remove('correct-theme', 'wrong-theme');
+            const { x, y } = getTapCoords(event);
+
+            if (guess && ACCEPTED_DATES.has(guess)) {
+                paper.classList.add('correct-theme');
+                document.getElementById('modalTitle').innerText = "يا روحي ✨";
+                document.getElementById('modalText').innerText = "شفتي؟ حضل متعلق بيج من هذا السبب 🫂";
+                spawnHearts(x, y, ['💛', '🫂', '✨', '🤎']);
+            } else {
+                paper.classList.add('wrong-theme');
+                document.getElementById('modalTitle').innerText = "ولا يهمج 🍂";
+                document.getElementById('modalText').innerText = "نسيتي؟ عادي يقون الماضي يروح ممكن الحاضر احسن بكل الأحوال الماضي وياج كله حلو والحاضر انتي تكتبي بقلمج ودفتري 🍂";
+                spawnHearts(x, y, ['🍂', '🤎', '🕯️']);
+            }
+        }
+
+        function closeLetter() {
+            modal.classList.remove('show');
+        }
+
+        function spawnHearts(x, y, icons) {
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+                heart.style.left = (x + (Math.random() - 0.5) * 140) + 'px';
+                heart.style.top = (y + (Math.random() - 0.5) * 40) + 'px';
+                heart.style.animationDuration = (1.1 + Math.random() * 0.8) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1900);
+            }
+        }
+
+        // جدولة صوتية خفيفة مباشرة على AudioContext بدون setTimeout متراكم
+        let audioCtx = null;
+        let masterGain = null;
+        let musicTimer = null;
+        let isMusicPlaying = false;
+        let stepIdx = 0;
+
+        const progressions = [
+            { bass: 130.81, notes: [261.63, 329.63, 392.00, 783.99] },
+            { bass: 110.00, notes: [220.00, 261.63, 329.63, 659.25] },
+            { bass: 87.31,  notes: [174.61, 220.00, 261.63, 587.33] },
+            { bass: 98.00,  notes: [196.00, 246.94, 392.00, 783.99] }
+        ];
+
+        function scheduleTone(freq, startTime, duration, peakGain, type = 'sine') {
+            if (!audioCtx || !masterGain) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.04);
+        }
+
+        function scheduleWarmBar() {
+            if (!audioCtx || !isMusicPlaying) return;
+            const now = audioCtx.currentTime + 0.05;
+            const bar = progressions[stepIdx % progressions.length];
+
+            scheduleTone(bar.bass, now, 2.5, 0.08, 'triangle');
+            bar.notes.forEach((n, idx) => {
+                const dur = idx === bar.notes.length - 1 ? 1.4 : 2.1;
+                const vol = idx === bar.notes.length - 1 ? 0.035 : 0.06;
+                scheduleTone(n, now + idx * 0.35, dur, vol, 'sine');
+            });
+
+            stepIdx++;
+        }
+
+        function toggleWarmMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (!isMusicPlaying) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) {
+                    audioCtx = new AudioContext();
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.value = 0.75;
+                    masterGain.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isMusicPlaying = true;
+                btn.innerText = '⏸️ إيقاف اللحن';
+                scheduleWarmBar();
+                musicTimer = setInterval(scheduleWarmBar, 2500);
+            } else {
+                isMusicPlaying = false;
+                clearInterval(musicTimer);
+                musicTimer = null;
+                btn.innerText = '🕯️ شغّلي لحن دافي';
+            }
+        }
+
+        // ثلج محدود حتى يبقى الأداء سلس
+        const snowContainer = document.getElementById('snow-container');
+        function createSnowflake() {
+            if (snowContainer.childElementCount > 35) return;
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+            flake.innerText = ['❄', '❅', '•'][Math.floor(Math.random() * 3)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (Math.random() * 13 + 10) + 'px';
+            flake.style.opacity = Math.random() * 0.65 + 0.3;
+            flake.style.animationDuration = (Math.random() * 5 + 4.5) + 's';
+            snowContainer.appendChild(flake);
+            setTimeout(() => flake.remove(), 9500);
+        }
+        setInterval(createSnowflake, 260);
+    </script>
 </body>
 </html>
-
-
